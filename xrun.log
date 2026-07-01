@@ -1,0 +1,54 @@
+xrun: 25.03-s001: (c) Copyright 1995-2025 Cadence Design Systems, Inc.
+TOOL:	xrun	25.03-s001: Started on Jul 01, 2026 at 14:28:09 EDT
+xrun
+	-Q
+	-unbuffered
+	-timescale 1ns/1ns
+	-sysv
+	-access +rw
+	design.sv
+	testbench.sv
+    fifo_ref_model #(WIDTH, DEPTH) ref_model;
+                 |
+xmvlog: *E,EXPENC (driver.sv,7|17): Expecting the keyword 'endclass'.
+    function new(virtual async_fifo_if #(WIDTH) vif);
+               |
+xmvlog: *E,NEWOIC (driver.sv,10|15): The class constructor method 'new' is only allowed within a class declaration.
+    task drive_write(transaction #(WIDTH) tr);
+                               |
+xmvlog: *E,SVNOTY (driver.sv,16|31): Syntactically this identifier appears to begin a datatype but it does not refer to a visible datatype in the current scope.
+    task drive_write(transaction #(WIDTH) tr);
+                                 |
+xmvlog: *E,EXPCORP (driver.sv,16|33): Expecting a ',' or ')' [A.1.4(IEEE-2001)].
+    task drive_write(transaction #(WIDTH) tr);
+                                           |
+xmvlog: *E,EXPSMC (driver.sv,16|43): expecting a semicolon (';') [3.10(IEEE)].
+    task drive_read(transaction #(WIDTH) tr);
+                              |
+xmvlog: *E,SVNOTY (driver.sv,27|30): Syntactically this identifier appears to begin a datatype but it does not refer to a visible datatype in the current scope.
+    task drive_read(transaction #(WIDTH) tr);
+                                |
+xmvlog: *E,EXPCORP (driver.sv,27|32): Expecting a ',' or ')' [A.1.4(IEEE-2001)].
+    task drive_read(transaction #(WIDTH) tr);
+                                          |
+xmvlog: *E,EXPSMC (driver.sv,27|42): expecting a semicolon (';') [3.10(IEEE)].
+        transaction #(WIDTH) tr;
+                  |
+xmvlog: *E,SVNOTY (driver.sv,38|18): Syntactically this identifier appears to begin a datatype but it does not refer to a visible datatype in the current scope.
+    function mailbox #(transaction #(WIDTH)) get_ref_mb();
+                                   |
+xmvlog: *E,EXPRPA (driver.sv,53|35): expecting a right parenthesis (')') [12.1.2][8.6][7.1][7.15.1(IEEE)].
+    function mailbox #(transaction #(WIDTH)) get_ref_mb();
+                                 |
+xmvlog: *E,SVNOTY (driver.sv,53|33): Syntactically this identifier appears to begin a datatype but it does not refer to a visible datatype in the current scope.
+endclass
+       |
+xmvlog: *E,MPANDC (driver.sv,56|7): expecting the keyword 'module', 'macromodule', 'primitive', 'connectmodule','connect', 'discipline' or 'nature' [A.1].
+`include "referencemodel.sv"
+                           |
+xmvlog: *E,COFILX (testbench.sv,7|27): cannot open include file 'referencemodel.sv'.
+    fifo_test #(WIDTH, DEPTH) test;
+                                  |
+xmvlog: *E,EXPLPA (testbench.sv,58|34): expecting a left parenthesis ('(') [12.1.2][7.1(IEEE)].
+xrun: *E,VLGERR: An error occurred during parsing.  Review the log file for errors with the code *E and fix those identified problems to proceed.  Exiting with code (status 1).
+TOOL:	xrun	25.03-s001: Exiting on Jul 01, 2026 at 14:28:09 EDT  (total: 00:00:00)
